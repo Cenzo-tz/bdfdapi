@@ -1,29 +1,52 @@
+<div align="center">
+
 # BdfdAPI
 
-**Free API for [Bot Designer for Discord](https://botdesignerdiscord.com) (BDFD) developers.**
-Cards, captcha, transcripts, quotes and reminders — no API key, no signup. Just call the endpoint from your BDFD command.
+**Free API for [Bot Designer for Discord](https://botdesignerdiscord.com) (BDFD) developers**
 
-🌐 **Website & docs:** https://bdfdapi.xyz
-💬 **Support server:** https://discord.gg/2uhpTR6CZD
-📖 **Guide:** https://bdfdapi.xyz/guide
-🛠️ **Visual card builder:** https://bdfdapi.xyz/builder
+Cards · Captcha · Transcripts · Quotes · Reminders — no API key, no signup.
 
-![BdfdAPI](https://www.bdfdapi.xyz/api/welcome?username=BdfdAPI&message=Free%20API%20for%20BDFD%20developers&avatar=https://cdn.discordapp.com/embed/avatars/0.png&serverName=bdfdapi.xyz)
+[![Website](https://img.shields.io/badge/website-bdfdapi.xyz-5865F2?style=for-the-badge)](https://bdfdapi.xyz)
+[![Docs](https://img.shields.io/badge/docs-read-2ea44f?style=for-the-badge)](https://bdfdapi.xyz/docs)
+[![Discord](https://img.shields.io/badge/discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/2uhpTR6CZD)
+[![Status](https://img.shields.io/badge/status-operational-brightgreen?style=for-the-badge)](https://bdfdapi.xyz/status)
 
-## Endpoints
+![Welcome card](https://www.bdfdapi.xyz/api/welcome?username=BdfdAPI&message=Free%20API%20for%20BDFD%20developers&avatar=https://cdn.discordapp.com/embed/avatars/0.png&serverName=bdfdapi.xyz)
+
+</div>
+
+## 📊 Live stats
+
+| Metric | Value |
+|---|---|
+| Total API requests served | **25,000+** |
+| Endpoints | **8** |
+| Most used | Welcome cards |
+| Uptime / status | [bdfdapi.xyz/status](https://bdfdapi.xyz/status) |
+| Live numbers (JSON) | [bdfdapi.xyz/api/stats](https://bdfdapi.xyz/api/stats) |
+
+## ✨ Endpoints
 
 | Endpoint | What it does | Docs |
 |---|---|---|
-| `GET /api/welcome` | Welcome / goodbye cards (10 themes, custom backgrounds) | [docs](https://bdfdapi.xyz/docs/welcome) |
-| `GET /api/rank` | Rank / level cards with XP progress bar | [docs](https://bdfdapi.xyz/docs/rank) |
+| `GET /api/welcome` | Welcome / goodbye cards — 10 themes, custom backgrounds, status dot, tags | [docs](https://bdfdapi.xyz/docs/welcome) |
+| `GET /api/rank` | Rank / level cards with glowing XP progress bar | [docs](https://bdfdapi.xyz/docs/rank) |
 | `GET /api/leaderboard` | Leaderboard cards with medals and XP bars | [docs](https://bdfdapi.xyz/docs/leaderboard) |
 | `GET /api/captcha` | Captcha images + banner images | [docs](https://bdfdapi.xyz/docs/captcha) |
 | `POST /api/transcript` | Ticket / channel transcripts as a shareable web page | [docs](https://bdfdapi.xyz/docs/transcript) |
 | `GET /api/quote` | Random quotes | [docs](https://bdfdapi.xyz/docs/quote) |
-| `POST /api/remind` | Bot-token reminders (DM or channel, repeat support) | [docs](https://bdfdapi.xyz/docs/remind) |
+| `POST /api/remind` | Bot-token reminders — DM or channel, daily/weekly repeat | [docs](https://bdfdapi.xyz/docs/remind) |
 | `GET /api/stats` | Live API status and usage | [status](https://bdfdapi.xyz/status) |
 
-## Quick start (BDFD)
+## 🖼️ Card previews
+
+| Welcome | Rank |
+|---|---|
+| ![Welcome](https://www.bdfdapi.xyz/api/welcome?username=Cenzo&message=Welcome%20to%20Cenzo.org!&avatar=https://cdn.discordapp.com/embed/avatars/1.png&serverName=Cenzo.org) | ![Rank](https://www.bdfdapi.xyz/api/rank?username=Cenzo&avatar=https://cdn.discordapp.com/embed/avatars/1.png&level=12&currentXP=750&requiredXP=1000&rank=3) |
+
+![Leaderboard](https://www.bdfdapi.xyz/api/leaderboard?title=Top%20Members&name1=Cenzo&xp1=9500&level1=12&name2=Alex&xp2=7200&level2=10&name3=Sam&xp3=5100&level3=8)
+
+## 🚀 Quick start (BDFD)
 
 Welcome card when a member joins — trigger `$onJoined`:
 
@@ -31,30 +54,53 @@ Welcome card when a member joins — trigger `$onJoined`:
 $image[https://bdfdapi.xyz/api/welcome?username=$username&avatar=$authorAvatar&message=Welcome%20to%20the%20server!&serverName=$serverName]
 ```
 
-Rank card command — trigger `!rank`:
+Rank card — trigger `!rank`:
 
 ```
 $image[https://bdfdapi.xyz/api/rank?username=$username&avatar=$authorAvatar&level=5&currentXP=350&requiredXP=1000]
 ```
 
-More copy-paste commands in [`examples/`](examples/).
+Reminder — trigger `!remind`:
 
-## Why BdfdAPI?
+```
+$httpPost[https://bdfdapi.xyz/api/remind;{"botToken":"YOUR_BOT_TOKEN","authorID":"$authorID","message":"$message","minutes":60}]
+```
+
+More copy-paste commands in [`examples/`](examples/). Design cards visually with the [card builder](https://bdfdapi.xyz/builder), grab ready templates from [templates](https://bdfdapi.xyz/templates), or follow the [guide](https://bdfdapi.xyz/guide).
+
+## 💡 Why BdfdAPI?
 
 - **No API key** — every endpoint is open, rate limits are generous
-- **Built for BDFD** — parameters and examples are written for BDScript, not generic REST
-- **Customisable cards** — themes, colours, custom background images, status dots, tags
-- **Visual builder** — design your card in the browser, copy the URL
+- **Built for BDFD** — parameters and examples written for BDScript, not generic REST
+- **Customisable** — themes, colours, custom background images, glow, layout options
+- **Visual builder** — design in the browser, copy the URL, paste into BDFD
+- **Secure by design** — SSRF protection, rate limiting, bot tokens deleted after reminder delivery
 - **Free** — supported by ads and donations
 
-## Support
+## 🗺️ Roadmap
 
-- Docs: https://bdfdapi.xyz/docs
-- Discord: https://discord.gg/2uhpTR6CZD
-- Email: cenzo.business@gmail.com
+- [x] Welcome / rank / leaderboard cards v2
+- [x] Captcha + banner images
+- [x] Transcripts with expiry
+- [x] Reminder API (repeat + channel delivery)
+- [ ] Music API (in testing)
+- [ ] More card types
 
-If BdfdAPI helps your bot, a ⭐ on this repo helps other BDFD developers find it.
+## 🤝 Support & community
+
+- 📖 Docs: https://bdfdapi.xyz/docs
+- 💬 Discord: https://discord.gg/2uhpTR6CZD
+- 📝 Changelog: https://bdfdapi.xyz/changelog
+- ✉️ Email: cenzo.business@gmail.com
+
+If BdfdAPI helps your bot, a ⭐ helps other BDFD developers find it.
 
 ---
 
-Made by [Cenzo](https://github.com/Cenzo-tz) · Not affiliated with Discord Inc. or Bot Designer for Discord.
+<div align="center">
+
+Made by [Cenzo](https://github.com/Cenzo-tz) · [bdfdapi.xyz](https://bdfdapi.xyz)
+
+Not affiliated with Discord Inc. or Bot Designer for Discord.
+
+</div>
