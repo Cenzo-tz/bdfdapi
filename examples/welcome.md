@@ -3,7 +3,7 @@
 Trigger: `$onJoined`
 
 ```
-$image[https://bdfdapi.xyz/api/welcome?username=$username&avatar=$authorAvatar&message=Welcome%20to%20the%20server!&serverName=$serverName]
+$image[https://www.bdfdapi.xyz/api/welcome?username=$username&avatar=$authorAvatar&message=Welcome%20to%20the%20server!&serverName=$serverName]
 ```
 
 Goodbye card — trigger `$onLeave`, add `&type=goodbye`.

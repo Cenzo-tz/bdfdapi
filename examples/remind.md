@@ -3,7 +3,7 @@
 Trigger: `!remind`
 
 ```
-$httpPost[https://bdfdapi.xyz/api/remind;{"botToken":"YOUR_BOT_TOKEN","authorID":"$authorID","message":"$message","minutes":60}]
+$httpPost[https://www.bdfdapi.xyz/api/remind;{"botToken":"YOUR_BOT_TOKEN","authorID":"$authorID","message":"$message","minutes":60}]
 Reminder set! I'll DM you in 60 minutes.
 ```
 

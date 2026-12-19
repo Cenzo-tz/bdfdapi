@@ -3,7 +3,7 @@
 Trigger: `!quote`
 
 ```
-$httpGet[https://bdfdapi.xyz/api/quote]
+$httpGet[https://www.bdfdapi.xyz/api/quote]
 $httpResult[quotes;0;text]
 — $httpResult[quotes;0;author]
 ```

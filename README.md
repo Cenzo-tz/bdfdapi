@@ -23,7 +23,7 @@ Cards · Captcha · Transcripts · Quotes · Reminders — no API key, no signup
 | Endpoints | **8** |
 | Most used | Welcome cards |
 | Uptime / status | [bdfdapi.xyz/status](https://bdfdapi.xyz/status) |
-| Live numbers (JSON) | [bdfdapi.xyz/api/stats](https://bdfdapi.xyz/api/stats) |
+| Live numbers (JSON) | [bdfdapi.xyz/api/stats](https://www.bdfdapi.xyz/api/stats) |
 
 ## ✨ Endpoints
 
@@ -51,19 +51,19 @@ Cards · Captcha · Transcripts · Quotes · Reminders — no API key, no signup
 Welcome card when a member joins — trigger `$onJoined`:
 
 ```
-$image[https://bdfdapi.xyz/api/welcome?username=$username&avatar=$authorAvatar&message=Welcome%20to%20the%20server!&serverName=$serverName]
+$image[https://www.bdfdapi.xyz/api/welcome?username=$username&avatar=$authorAvatar&message=Welcome%20to%20the%20server!&serverName=$serverName]
 ```
 
 Rank card — trigger `!rank`:
 
 ```
-$image[https://bdfdapi.xyz/api/rank?username=$username&avatar=$authorAvatar&level=5&currentXP=350&requiredXP=1000]
+$image[https://www.bdfdapi.xyz/api/rank?username=$username&avatar=$authorAvatar&level=5&currentXP=350&requiredXP=1000]
 ```
 
 Reminder — trigger `!remind`:
 
 ```
-$httpPost[https://bdfdapi.xyz/api/remind;{"botToken":"YOUR_BOT_TOKEN","authorID":"$authorID","message":"$message","minutes":60}]
+$httpPost[https://www.bdfdapi.xyz/api/remind;{"botToken":"YOUR_BOT_TOKEN","authorID":"$authorID","message":"$message","minutes":60}]
 ```
 
 More copy-paste commands in [`examples/`](examples/). Design cards visually with the [card builder](https://bdfdapi.xyz/builder), grab ready templates from [templates](https://bdfdapi.xyz/templates), or follow the [guide](https://bdfdapi.xyz/guide).
