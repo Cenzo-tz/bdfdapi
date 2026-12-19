@@ -20,7 +20,7 @@ Cards · Captcha · Transcripts · Quotes · Reminders — no API key, no signup
 | Metric | Value |
 |---|---|
 | Total API requests served | **25,000+** |
-| Endpoints | **8** |
+| Endpoints | **9** |
 | Most used | Welcome cards |
 | Uptime / status | [bdfdapi.xyz/status](https://bdfdapi.xyz/status) |
 | Live numbers (JSON) | [bdfdapi.xyz/api/stats](https://www.bdfdapi.xyz/api/stats) |
@@ -36,6 +36,7 @@ Cards · Captcha · Transcripts · Quotes · Reminders — no API key, no signup
 | `POST /api/transcript` | Ticket / channel transcripts as a shareable web page | [docs](https://bdfdapi.xyz/docs/transcript) |
 | `GET /api/quote` | Random quotes | [docs](https://bdfdapi.xyz/docs/quote) |
 | `POST /api/remind` | Bot-token reminders — DM or channel, daily/weekly repeat | [docs](https://bdfdapi.xyz/docs/remind) |
+| `GET /api/canvas/:id` | Your own designed images — layers + `{{placeholders}}`, drag-and-drop [builder](https://www.bdfdapi.xyz/canvas-builder), [gallery](https://www.bdfdapi.xyz/canvas-gallery) | [docs](https://bdfdapi.xyz/docs/canvas) |
 | `GET /api/stats` | Live API status and usage | [status](https://bdfdapi.xyz/status) |
 
 ## 🖼️ Card previews
